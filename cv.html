@@ -504,6 +504,13 @@
         color: #ffffff;
       }
     }
+      .cv-downloads { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:24px auto 0; }
+    .cv-downloads .download-btn { margin:0; max-width:100%; box-sizing:border-box; text-align:center; }
+    .project-item::before { pointer-events:none; }
+    .project-item .case-study-link { position:relative; z-index:1; color:#00ffee; text-decoration:underline; overflow-wrap:anywhere; }
+    .case-study-link:focus-visible, .cv-downloads a:focus-visible { outline:2px solid #fff; outline-offset:4px; }
+    @media (max-width:480px) { .cv-downloads { flex-direction:column; align-items:stretch; } .cv-downloads .download-btn { width:100%; } .projects-grid { grid-template-columns:minmax(0,1fr); } .project-item { min-width:0; } }
+    @media print { .cv-downloads { display:none !important; } }
   </style>
 </head>
 <body>
@@ -540,6 +547,11 @@
       </div>
     </div>
 
+    <div class="cv-downloads" aria-label="CV PDF">
+      <a class="download-btn" href="assets/cv/Stella_Stoyanova_CV_Cybersecurity_SOC_Cloud_FR.pdf" download>CV fran&ccedil;ais &middot; PDF</a>
+      <a class="download-btn" href="assets/cv/Stella_Stoyanova_CV_Cybersecurity_SOC_Cloud_EN.pdf" download>English CV &middot; PDF</a>
+    </div>
+
     <div class="section">
       <h2>💼 Expérience Professionnelle</h2>
       
@@ -557,6 +569,7 @@
           <li>Développement produit, coordination des pilotes et stratégie commerciale.</li>
           <li>Certificat en entrepreneuriat ESCP Business School (2026).</li>
           <li>Lauréate Digitalent - Les Talentes 2026.</li>
+          <li>Conception et validation d'un SOC Cloud : d&eacute;tection, d&eacute;duplication et reporting Notion via GitHub Actions. <a href="soc-cloud.html">Voir le projet SOC Cloud</a>.</li>
           <li><a href="https://helpchain.live" target="_blank" rel="noopener noreferrer">HelpChain - Plateforme</a></li>
         </ul>
       </div>
@@ -860,6 +873,14 @@
       <h2>🚀 Projets en Cybersécurité</h2>
       <div class="projects-grid">
         <div class="project-item">
+          <div class="project-title">HelpChain SOC Cloud</div>
+          <p>Supervision de s&eacute;curit&eacute; de deux services cloud : collecte cibl&eacute;e et pagin&eacute;e des journaux, d&eacute;tection par r&egrave;gles, d&eacute;duplication, &eacute;tat persistant et reporting agr&eacute;g&eacute; dans Notion.</p>
+          <p><strong>Technologies :</strong> Python, GitHub Actions, SQLite, API Render et Notion.</p>
+          <p><strong>R&eacute;sultats v&eacute;rifi&eacute;s :</strong> validation cloud manuelle r&eacute;ussie, 2/2 enregistrements v&eacute;rifi&eacute;s et 7/7 tests de r&eacute;gression CI. Cadence configur&eacute;e : 6 h ; ex&eacute;cution planifi&eacute;e restant &agrave; v&eacute;rifier lors du test. Mode observation, alertes r&eacute;elles d&eacute;sactiv&eacute;es.</p>
+          <p><a class="case-study-link" href="soc-cloud.html">Voir l'&eacute;tude de cas, les tests et les preuves techniques</a></p>
+        </div>
+
+        <div class="project-item">
           <div class="project-title">🌍 Cyber Threat Map</div>
           <p>Développement d'une carte interactive en temps réel des attaques cyber à l'échelle mondiale</p>
           <p><strong>Technologies:</strong> JavaScript, Leaflet.js, Flask, REST API, GeoJSON</p>
@@ -943,14 +964,14 @@
       </div>
     </div>
 
-    <a href="#" class="download-btn" onclick="window.print()">📄 Télécharger Version PDF</a>
+    <a href="#" class="download-btn" onclick="window.print(); return false;">Imprimer le CV en ligne</a>
     
     <div style="text-align: center; margin-top: 40px; color: #00ddcc; border-top: 2px solid #00ffee; padding-top: 30px;">
       <p><strong>🛡️ CV Professionnel - Stella Stoyanova</strong></p>
       <p>Analyste SOC & Spécialiste en Cybersécurité</p>
       <p>📧 <a href="mailto:stiliana.stoyanova@orange.fr" style="color: #00ffee;">stiliana.stoyanova@orange.fr</a></p>
       <p>🔗 <a href="https://www.linkedin.com/in/stella-s-95ba5683/" target="_blank" style="color: #00ffee;">LinkedIn Profile</a></p>
-      <p><em>Dernière mise à jour: Février 2025</em></p>
+      <p><em>Derni&egrave;re mise &agrave; jour : 27 d&eacute;cembre 2026</em></p>
     </div>
   </div>
 
