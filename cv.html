@@ -511,7 +511,20 @@
     .case-study-link:focus-visible, .cv-downloads a:focus-visible { outline:2px solid #fff; outline-offset:4px; }
     @media (max-width:480px) { .cv-downloads { flex-direction:column; align-items:stretch; } .cv-downloads .download-btn { width:100%; } .projects-grid { grid-template-columns:minmax(0,1fr); } .project-item { min-width:0; } }
     @media print { .cv-downloads { display:none !important; } }
-  </style>
+  
+/* Mobile layout correction */
+@media screen and (max-width:768px) {
+*,*::before,*::after {box-sizing:border-box}
+.container {width:100%;min-width:0;padding:16px;overflow-wrap:anywhere}
+.contact-info,.skills-grid,.projects-grid,.language-grid {grid-template-columns:minmax(0,1fr)}
+.contact-info > *, .skills-grid > *, .projects-grid > *, .language-grid > * {min-width:0}
+.contact-item a {min-width:0;overflow-wrap:anywhere}
+.name {font-size:clamp(1.5rem,7vw,2rem)}
+.title {font-size:1.15rem}
+.experience-item,.education-item,.skill-category,.project-item {padding:16px}
+.cv-downloads .download-btn {white-space:normal;overflow-wrap:anywhere}
+}
+</style>
 </head>
 <body>
   <a href="index.html" class="back-btn">← Retour au portfolio</a>
