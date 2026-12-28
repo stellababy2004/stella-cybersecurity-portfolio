@@ -603,7 +603,34 @@
                 grid-template-columns: 1fr;
             }
         }
-    </style>
+    
+/* Mobile layout correction */
+@media screen and (max-width: 900px) {
+.nav-links {display:none}
+.nav-container {gap:8px;padding:0 12px;flex-wrap:wrap}
+.logo {font-size:clamp(1rem,5vw,1.8rem)}
+.language-selector {gap:6px;flex-wrap:wrap}
+.lang-btn {min-height:44px;padding:5px 10px}
+.hero {padding:100px 16px 32px;min-height:auto}
+.hero-content,.about-content,.contact-container,.projects-container,.skills-grid {grid-template-columns:minmax(0,1fr);gap:24px}
+.hero-content {text-align:center}
+.hero-content > *, .about-content > *, .contact-container > *, .projects-container > *, .skills-grid > * {min-width:0}
+.hero-title {font-size:clamp(1.7rem,7vw,3rem);overflow-wrap:anywhere}
+.hero-subtitle {font-size:clamp(1rem,4vw,1.5rem);overflow-wrap:anywhere}
+.hero-description,.about-text {font-size:1rem;overflow-wrap:anywhere}
+.hero-buttons {flex-direction:column;align-items:stretch;gap:12px}
+.hero-buttons .btn {width:100%;max-width:100%;white-space:normal;overflow-wrap:anywhere;padding:14px 16px}
+.hero-image,.about-image {width:min(100%,280px);height:auto;aspect-ratio:1;font-size:5rem}
+section {padding:56px 16px;scroll-margin-top:100px}
+h2 {font-size:clamp(1.5rem,6vw,2.5rem);overflow-wrap:anywhere;margin-bottom:28px}
+.project-card,.skill-card,.contact-info,.contact-form {padding:20px;overflow-wrap:anywhere}
+.project-link {max-width:100%;padding:12px 16px;white-space:normal}
+.contact-text {min-width:0;overflow-wrap:anywhere;font-size:1rem}
+.contact-icon {flex-shrink:0;width:32px;margin-right:10px}
+.floating-cv {bottom:calc(12px + env(safe-area-inset-bottom));right:12px}
+.floating-cv-btn {width:48px;height:48px}
+}
+</style>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 </head>
 <body>
