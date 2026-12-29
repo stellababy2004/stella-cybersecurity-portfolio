@@ -630,6 +630,23 @@ h2 {font-size:clamp(1.5rem,6vw,2.5rem);overflow-wrap:anywhere;margin-bottom:28px
 .floating-cv {bottom:calc(12px + env(safe-area-inset-bottom));right:12px}
 .floating-cv-btn {width:48px;height:48px}
 }
+/* Business services: same portfolio theme, responsive grid */
+#services {scroll-margin-top:100px}
+#services h2 {margin-bottom:20px}
+.services-intro {max-width:760px;margin:0 auto 32px;text-align:center;font-size:1.1rem;color:#e4e9ed}
+.services-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.service-card {min-width:0;padding:26px;border:1px solid rgba(0,255,238,.5);border-radius:16px;background:rgba(0,255,238,.065);overflow-wrap:anywhere}
+.service-icon {font-size:1.8rem;color:#00ffee;margin-bottom:12px}
+.service-card h3 {font-family:Inter,sans-serif;font-size:1.3rem;line-height:1.35;margin-bottom:12px}
+.service-card p {color:#e4e9ed;line-height:1.65}
+.services-evidence {margin-top:24px;padding:18px 22px;border-left:3px solid #00ffee;background:rgba(0,255,238,.045)}
+.services-evidence a {color:#00ffee;display:inline-block;margin-top:8px;text-underline-offset:4px}
+.services-quote {text-align:center;margin-top:32px}
+.services-quote p {max-width:720px;margin:0 auto 18px}
+.services-quote .btn {max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center}
+#services a:focus-visible {outline:3px solid #fff;outline-offset:4px}
+@media (min-width:901px) { .nav-links {gap:clamp(10px,1.7vw,22px)} .nav-container {gap:12px} .hero-buttons {flex-wrap:wrap} }
+@media (max-width:900px) { .services-grid {grid-template-columns:1fr} .service-card {padding:20px} }
 </style>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 </head>
@@ -644,6 +661,7 @@ h2 {font-size:clamp(1.5rem,6vw,2.5rem);overflow-wrap:anywhere;margin-bottom:28px
             <ul class="nav-links">
                 <li><a href="#home" data-translate="nav-home">Home</a></li>
                 <li><a href="#about" data-translate="nav-about">About</a></li>
+                <li><a href="#services" data-translate="nav-services">Services</a></li>
                 <li><a href="#projects" data-translate="nav-projects">Projects</a></li>
                 <li><a href="#skills" data-translate="nav-skills">Skills</a></li>
                 <li><a href="#contact" data-translate="nav-contact">Contact</a></li>
@@ -664,6 +682,7 @@ h2 {font-size:clamp(1.5rem,6vw,2.5rem);overflow-wrap:anywhere;margin-bottom:28px
                 <p class="hero-description" data-translate="hero-description">AI-assisted software development, secure architecture, automation and cyber defense</p>
                 <div class="hero-buttons">
                     <a href="#projects" class="btn btn-primary" data-translate="btn-view-work">View My Work</a>
+                    <a href="#services" class="btn btn-secondary" data-translate="btn-services">Explore Services</a>
                     <a href="#contact" class="btn btn-secondary" data-translate="btn-get-in-touch">Get In Touch</a>
                     <!-- Заменете placeholder бутона с реален download -->
                     <a href="cv.html" target="_blank" class="btn btn-cv">
@@ -688,6 +707,36 @@ h2 {font-size:clamp(1.5rem,6vw,2.5rem);overflow-wrap:anywhere;margin-bottom:28px
             <div class="about-text">
                 <p data-translate="about-text">IT and cybersecurity professional, founder and developer of HelpChain. I combine enterprise IT experience, SOC operations, AI-assisted software engineering, DevSecOps and security automation. ESCP Business School entrepreneurship certificate (2026) and Les Talentes Digitalent 2026 laureate.</p>
             </div>
+        </div>
+    </section>
+
+    <section id="services" aria-labelledby="services-heading">
+        <h2 id="services-heading" data-translate="services-title">Digital solutions for your business</h2>
+        <p class="services-intro" data-translate="services-intro">I help small businesses, associations and teams simplify their work, build custom tools and strengthen their IT security.</p>
+        <div class="services-grid">
+            <article class="service-card">
+                <i class="fas fa-cogs service-icon" aria-hidden="true"></i>
+                <h3 data-translate="service-auto-title">AI &amp; business automation</h3>
+                <p data-translate="service-auto-desc">Automate repetitive tasks, reporting, data flows and CRM processes. Connect your existing tools without unnecessary complexity.</p>
+            </article>
+            <article class="service-card">
+                <i class="fas fa-shield-alt service-icon" aria-hidden="true"></i>
+                <h3 data-translate="service-sec-title">Cybersecurity &amp; DevSecOps</h3>
+                <p data-translate="service-sec-desc">Scoped security reviews, configuration hardening, CI/CD security checks and monitoring. Receive a prioritized action plan matched to your environment.</p>
+            </article>
+            <article class="service-card">
+                <i class="fas fa-code service-icon" aria-hidden="true"></i>
+                <h3 data-translate="service-app-title">Custom software &amp; dashboards</h3>
+                <p data-translate="service-app-desc">Web applications, internal portals, interactive dashboards and prototypes tailored to your needs. Responsive design, secure architecture and testing.</p>
+            </article>
+        </div>
+        <div class="services-evidence">
+            <p data-translate="services-evidence">Explore my existing work: HelpChain and HelpChain SOC Cloud demonstrate secure software development and automated monitoring.</p>
+            <a href="#projects" data-translate="services-work">See the projects</a>
+        </div>
+        <div class="services-quote">
+            <p data-translate="services-quote-note">Tell me your goal, constraints and timeline. I will assess the scope and prepare a personalized quote.</p>
+            <a class="btn btn-primary" href="#contact" data-translate="services-quote">Request a personalized quote</a>
         </div>
     </section>
 
@@ -922,6 +971,20 @@ h2 {font-size:clamp(1.5rem,6vw,2.5rem);overflow-wrap:anywhere;margin-bottom:28px
         // Преводи
         const translations = {
             en: {
+                'nav-services': "Services",
+                'btn-services': "Explore Services",
+                'services-title': "Digital solutions for your business",
+                'services-intro': "I help small businesses, associations and teams simplify their work, build custom tools and strengthen their IT security.",
+                'service-auto-title': "AI & business automation",
+                'service-auto-desc': "Automate repetitive tasks, reporting, data flows and CRM processes. Connect your existing tools without unnecessary complexity.",
+                'service-sec-title': "Cybersecurity & DevSecOps",
+                'service-sec-desc': "Scoped security reviews, configuration hardening, CI/CD security checks and monitoring. Receive a prioritized action plan matched to your environment.",
+                'service-app-title': "Custom software & dashboards",
+                'service-app-desc': "Web applications, internal portals, interactive dashboards and prototypes tailored to your needs. Responsive design, secure architecture and testing.",
+                'services-evidence': "Explore my existing work: HelpChain and HelpChain SOC Cloud demonstrate secure software development and automated monitoring.",
+                'services-work': "See the projects",
+                'services-quote-note': "Tell me your goal, constraints and timeline. I will assess the scope and prepare a personalized quote.",
+                'services-quote': "Request a personalized quote",
                 'skill5-title': 'AI-Assisted Engineering',
                 'skill5-desc': 'AI-assisted development, architecture, code review and automated testing',
                 'skill6-title': 'DevSecOps & CI/CD',
@@ -984,6 +1047,20 @@ h2 {font-size:clamp(1.5rem,6vw,2.5rem);overflow-wrap:anywhere;margin-bottom:28px
                 'btn-download-cv': 'Download CV'
             },
             fr: {
+                'nav-services': "Services",
+                'btn-services': "Découvrir mes services",
+                'services-title': "Solutions numériques pour votre activité",
+                'services-intro': "J’accompagne les PME, associations et équipes pour simplifier leurs processus, créer des outils sur mesure et renforcer leur sécurité informatique.",
+                'service-auto-title': "IA & automatisation métier",
+                'service-auto-desc': "Automatisez vos tâches répétitives, rapports, flux de données et processus CRM. Connectez vos outils existants sans complexité inutile.",
+                'service-sec-title': "Cybersécurité & DevSecOps",
+                'service-sec-desc': "Revues de sécurité sur périmètre défini, durcissement des configurations, contrôles CI/CD et supervision. Recevez un plan d’action priorisé adapté à votre environnement.",
+                'service-app-title': "Applications & tableaux de bord sur mesure",
+                'service-app-desc': "Applications web, portails internes, tableaux de bord interactifs et prototypes adaptés à vos besoins. Interface responsive, architecture sécurisée et tests.",
+                'services-evidence': "Découvrez mes réalisations : HelpChain et HelpChain SOC Cloud illustrent le développement sécurisé et la supervision automatisée.",
+                'services-work': "Voir les réalisations",
+                'services-quote-note': "Décrivez votre objectif, vos contraintes et votre calendrier. J’évaluerai le périmètre pour vous proposer un devis personnalisé.",
+                'services-quote': "Demander un devis personnalisé",
                 'skill5-title': 'Ingénierie assistée par IA',
                 'skill5-desc': 'Développement assisté par IA, architecture, revue de code et tests automatisés',
                 'skill6-title': 'DevSecOps & CI/CD',
@@ -1046,6 +1123,20 @@ h2 {font-size:clamp(1.5rem,6vw,2.5rem);overflow-wrap:anywhere;margin-bottom:28px
                 'btn-download-cv': 'Télécharger CV'
             },
             bg: {
+                'nav-services': "Услуги",
+                'btn-services': "Разгледай услугите",
+                'services-title': "Дигитални решения за твоя бизнес",
+                'services-intro': "Помагам на малки и средни предприятия, организации и екипи да оптимизират процесите си, да създават персонализирани инструменти и да подобряват IT сигурността си.",
+                'service-auto-title': "AI и бизнес автоматизация",
+                'service-auto-desc': "Автоматизация на повтарящи се задачи, отчети, потоци от данни и CRM процеси. Свързване на съществуващите инструменти без излишна сложност.",
+                'service-sec-title': "Киберсигурност и DevSecOps",
+                'service-sec-desc': "Преглед на сигурността в договорен обхват, подсилване на конфигурации, CI/CD проверки и мониторинг. Приоритизиран план за действие според твоята среда.",
+                'service-app-title': "Приложения и интерактивни табла",
+                'service-app-desc': "Уеб приложения, вътрешни портали, интерактивни табла и прототипи според нуждите ти. Адаптивен дизайн, сигурна архитектура и тестове.",
+                'services-evidence': "Разгледай моите проекти: HelpChain и HelpChain SOC Cloud показват сигурна разработка и автоматизиран мониторинг.",
+                'services-work': "Виж проектите",
+                'services-quote-note': "Опиши целта, ограниченията и срока си. Ще оценя обхвата и ще подготвя индивидуална оферта.",
+                'services-quote': "Поискай индивидуална оферта",
                 'skill5-title': 'Разработка с AI',
                 'skill5-desc': 'Разработка, архитектура, преглед на код и автоматизирани тестове',
                 'skill6-title': 'DevSecOps & CI/CD',
@@ -1110,6 +1201,7 @@ h2 {font-size:clamp(1.5rem,6vw,2.5rem);overflow-wrap:anywhere;margin-bottom:28px
         };
 
         function changeLanguage(lang) {
+            document.documentElement.lang = lang;
             document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
             document.getElementById(`lang-${lang}`).classList.add('active');
             
